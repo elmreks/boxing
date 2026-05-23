@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Boards of Canada Listening Party</title>
+  <meta name="description" content="A focused release-night listening session at the Columbus Cafe private bar." />
+  <style>
+    :root {
+      --bg: #090303;
+      --panel: #120606;
+      --ink: #f5e6de;
+      --muted: #b58f87;
+      --red: #ff2b1f;
+      --line: rgba(255, 77, 60, .35);
+      --dim: rgba(255, 43, 31, .08);
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(255, 0, 80, .18), transparent 34rem),
+        linear-gradient(180deg, #120202 0%, var(--bg) 40%, #050101 100%);
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      line-height: 1.45;
+      letter-spacing: -0.02em;
+    }
+
+    a { color: var(--ink); }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+
+    .hero {
+      padding: 34px 0 32px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      color: var(--red);
+      text-transform: uppercase;
+      font-size: 13px;
+      margin: 0 0 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 6vw, 78px);
+      line-height: .9;
+      letter-spacing: -0.08em;
+      text-transform: uppercase;
+      max-width: 980px;
+    }
+
+    .hero-copy {
+      margin: 26px 0 0;
+      max-width: 780px;
+      font-size: clamp(14px, 1.6vw, 19px);
+      color: #ffe8df;
+    }
+
+    .hero-copy strong { color: #fff; }
+
+
+    .button {
+      display: inline-block;
+      text-decoration: none;
+      border: 1px solid var(--red);
+      color: #fff;
+      padding: 12px 16px;
+      text-transform: uppercase;
+      font-size: 14px;
+      background: rgba(255, 43, 31, .14);
+    }
+
+    .button.secondary {
+      border-color: var(--line);
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .media {
+      margin-top: 34px;
+      border: 1px solid var(--line);
+      background: #000;
+      box-shadow: 0 0 60px rgba(255, 0, 0, .15);
+    }
+
+    video, img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .caption {
+      border-top: 1px solid var(--line);
+      padding: 10px 12px;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      background: rgba(0,0,0,.5);
+    }
+
+    section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 22px;
+      color: var(--red);
+      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: .08em;
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      background: var(--dim);
+      padding: 16px;
+      min-height: 126px;
+    }
+
+    .label {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .value {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.15;
+    }
+
+    .bigline {
+      font-size: clamp(17px, 2.2vw, 26px);
+      line-height: 1.18;
+      color: var(--muted);
+      max-width: 950px;
+      margin: 0;
+      letter-spacing: -0.06em;
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .textblock p {
+      margin: 0 0 16px;
+      max-width: 760px;
+      color: #ead2ca;
+    }
+
+    .steps {
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.25);
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 16px;
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .step:last-child { border-bottom: 0; }
+
+    .time {
+      color: var(--red);
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .step strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .step span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .room-carousel {
+      border: 1px solid var(--line);
+      background: #000;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .carousel-frame {
+      display: grid;
+      place-items: center;
+      min-height: 260px;
+      background: #000;
+    }
+
+    .room-slide {
+      display: none;
+      width: 100%;
+      padding: 0;
+    }
+
+    .room-slide.active {
+      display: grid;
+      place-items: center;
+    }
+
+    .room-slide img {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 72vh;
+      object-fit: contain;
+    }
+
+    .carousel-controls {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--line);
+      background: rgba(0,0,0,.78);
+      padding: 10px;
+    }
+
+    .carousel-button {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      text-transform: uppercase;
+      padding: 9px 12px;
+      cursor: pointer;
+    }
+
+    .carousel-button:hover,
+    .carousel-button:focus {
+      border-color: var(--red);
+      color: #fff;
+      outline: none;
+    }
+
+    .carousel-status {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .rules {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .rules li {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      color: #ead2ca;
+    }
+
+    .rules li::before {
+      content: "— ";
+      color: var(--red);
+    }
+
+    .reserve {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+      border: 1px solid var(--red);
+      background: rgba(255, 43, 31, .12);
+      padding: 22px;
+    }
+
+    .reserve p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    footer {
+      padding: 28px 0 42px;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 820px) {
+      .grid, .columns, .reserve {
+        grid-template-columns: 1fr;
+      }
+      .step { grid-template-columns: 1fr; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">North Beach / Columbus Cafe private bar</p>
+        <h1>Boards of Canada Listening Party</h1>
+        <p class="hero-copy"><strong>We figured it out.</strong> Sound is set. Bartender is set. Drinks are set. Price is set. Format is set. Time is set. This is happening.</p>
+        <div class="media" aria-label="Room test video">
+          <video controls playsinline preload="metadata" poster="assets/room-screen.jpeg">
+            <source src="assets/room-test.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <div class="caption">Room test footage with sound // projector, PA test, red basement glow</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="details">
+      <div class="wrap">
+        <h2>Event Details</h2>
+        <div class="grid">
+          <div class="card">
+            <p class="label">Date</p>
+            <p class="value">Friday<br>May 29</p>
+          </div>
+          <div class="card">
+            <p class="label">Time</p>
+            <p class="value">Doors 7:00<br>Album 8:00</p>
+          </div>
+          <div class="card">
+            <p class="label">Price</p>
+            <p class="value">$30<br><span style="font-size:14px;color:var(--muted)">includes one theme cocktail</span></p>
+          </div>
+          <div class="card">
+            <p class="label">Capacity</p>
+            <p class="value">30 people</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <p class="bigline">A focused release-night session for people who actually want to hear the record properly.</p>
+      </div>
+    </section>
+
+    <section id="format">
+      <div class="wrap columns">
+        <div class="textblock">
+          <h2>Format</h2>
+          <p>This is not a loud bar night with an album somewhere in the background. It is a small room, good sound, a full bar, and one record played with attention.</p>
+          <p>Arrive early, settle in, get a drink, and talk before playback. At 8:00 the room goes quiet for the full album. Afterward, the bar stays open for conversation, related music, and a clean post-listen hang.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="time">7:00</div>
+            <div><strong>Doors / drinks / arrival</strong><span>Ambient music, bar open, find a seat, settle in.</span></div>
+          </div>
+          <div class="step">
+            <div class="time">8:00</div>
+            <div><strong>Full album playback</strong><span>No interruptions. Low/no talking. Let the damn thing work.</span></div>
+          </div>
+          <div class="step">
+            <div class="time">After</div>
+            <div><strong>Decompression</strong><span>Drinks, conversation, related music, no rush.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="room">
+      <div class="wrap">
+        <h2>The Room</h2>
+        <div class="room-carousel" aria-label="Room photos carousel">
+          <div class="carousel-frame">
+            <figure class="room-slide active">
+              <img src="assets/room-wide.jpeg" alt="Wide view of the red-lit basement listening room with projector and tables" />
+            </figure>
+            <figure class="room-slide">
+              <img src="assets/room-bar.jpeg" alt="Private basement bar lit red" />
+            </figure>
+            <figure class="room-slide">
+              <img src="assets/room-screen.jpeg" alt="Projector screen and seating in the listening room" />
+            </figure>
+          </div>
+          <div class="carousel-controls">
+            <button class="carousel-button" type="button" data-dir="prev" aria-label="Previous room photo">← Prev</button>
+            <div class="carousel-status" aria-live="polite">Photo <span id="roomPhotoNumber">1</span> / 3</div>
+            <button class="carousel-button" type="button" data-dir="next" aria-label="Next room photo">Next →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap columns">
+        <div>
+          <h2>House Rules</h2>
+          <ul class="rules">
+            <li>Show up on time. Album starts at 8:00.</li>
+            <li>No talking during the full listen.</li>
+            <li>Keep phones dim and quiet.</li>
+            <li>Respect the room, the bartender, and the other listeners.</li>
+            <li>Small group. Good sound. No bullshit.</li>
+          </ul>
+        </div>
+        <div class="textblock">
+          <h2>Location</h2>
+          <p>Columbus Cafe private bar in North Beach, San Francisco.</p>
+          <p>Exact location / entry instructions sent after confirmation. Keeping this small and intentional.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="reserve">
+      <div class="wrap">
+        <div class="reserve">
+          <div>
+            <h2 style="margin-bottom:8px">Reserve</h2>
+            <strong>Want in? Email to request a spot.</strong>
+            <p>Capacity is about 30 people. Payment / confirmation details will be handled directly so this stays human and clean.</p>
+          </div>
+          <a class="button" href="mailto:beepboop@gmail.com?subject=Boards%20of%20Canada%20Listening%20Party%20RSVP&body=Hey%2C%20I%27d%20like%20to%20request%20a%20spot%20for%20the%20listening%20party.%0A%0AName%3A%0ANumber%20of%20spots%3A">Email RSVP</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Boards of Canada Listening Party // North Beach // built rough on purpose</div>
+  </footer>
+
+  <script>
+    const roomSlides = Array.from(document.querySelectorAll('.room-slide'));
+    const roomPhotoNumber = document.getElementById('roomPhotoNumber');
+    let roomSlideIndex = 0;
+    let roomSlideTimer;
+
+    function showRoomSlide(index) {
+      roomSlideIndex = (index + roomSlides.length) % roomSlides.length;
+      roomSlides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === roomSlideIndex);
+      });
+      roomPhotoNumber.textContent = String(roomSlideIndex + 1);
+    }
+
+    function startRoomSlides() {
+      clearInterval(roomSlideTimer);
+      roomSlideTimer = setInterval(() => showRoomSlide(roomSlideIndex + 1), 4500);
+    }
+
+    document.querySelectorAll('.carousel-button').forEach((button) => {
+      button.addEventListener('click', () => {
+        const dir = button.dataset.dir === 'prev' ? -1 : 1;
+        showRoomSlide(roomSlideIndex + dir);
+        startRoomSlides();
+      });
+    });
+
+    startRoomSlides();
+  </script>
+
+</body>
+</html>
