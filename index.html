@@ -42,7 +42,6 @@
 
     .hero {
       padding: 34px 0 32px;
-      border-bottom: 1px solid var(--line);
     }
 
     .eyebrow {
@@ -54,11 +53,21 @@
 
     h1 {
       margin: 0;
-      font-size: clamp(32px, 6vw, 78px);
-      line-height: .9;
-      letter-spacing: -0.08em;
+      font-size: clamp(1.35rem, 5vw, 2.6rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
       text-transform: uppercase;
+      white-space: nowrap;
       max-width: 980px;
+    }
+
+    .hero-subtitle {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: clamp(18px, 2.6vw, 30px);
+      line-height: 1;
+      letter-spacing: -0.06em;
+      text-transform: uppercase;
     }
 
     .hero-copy {
@@ -89,7 +98,7 @@
     }
 
     .media {
-      margin-top: 34px;
+      margin-top: 26px;
       border: 1px solid var(--line);
       background: #000;
       box-shadow: 0 0 60px rgba(255, 0, 0, .15);
@@ -101,8 +110,9 @@
       height: auto;
     }
 
+    figure { margin: 0; }
+
     .caption {
-      border-top: 1px solid var(--line);
       padding: 10px 12px;
       color: var(--muted);
       font-size: 12px;
@@ -112,7 +122,6 @@
 
     section {
       padding: 44px 0;
-      border-bottom: 1px solid var(--line);
     }
 
     h2 {
@@ -150,6 +159,11 @@
       line-height: 1.15;
     }
 
+    .value-note {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
     .bigline {
       font-size: clamp(17px, 2.2vw, 26px);
       line-height: 1.18;
@@ -182,10 +196,7 @@
       grid-template-columns: 100px 1fr;
       gap: 16px;
       padding: 16px;
-      border-bottom: 1px solid var(--line);
     }
-
-    .step:last-child { border-bottom: 0; }
 
     .time {
       color: var(--red);
@@ -241,7 +252,6 @@
       grid-template-columns: auto 1fr auto;
       align-items: center;
       gap: 12px;
-      border-top: 1px solid var(--line);
       background: rgba(0,0,0,.78);
       padding: 10px;
     }
@@ -275,12 +285,10 @@
       list-style: none;
       padding: 0;
       margin: 0;
-      border-top: 1px solid var(--line);
     }
 
     .rules li {
       padding: 14px 0;
-      border-bottom: 1px solid var(--line);
       color: #ead2ca;
     }
 
@@ -305,6 +313,8 @@
       max-width: 720px;
     }
 
+    .reserve-title { margin-bottom: 8px; }
+
     footer {
       padding: 28px 0 42px;
       color: var(--muted);
@@ -318,6 +328,10 @@
       }
       .step { grid-template-columns: 1fr; gap: 6px; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
   </style>
 </head>
 <body>
@@ -326,14 +340,14 @@
     <section class="hero">
       <div class="wrap">
         <p class="eyebrow">North Beach / Columbus Cafe private bar</p>
-        <h1>Boards of Canada Listening Party</h1>
-        <p class="hero-copy"><strong>We figured it out.</strong> Sound is set. Bartender is set. Drinks are set. Price is set. Format is set. Time is set. This is happening.</p>
+        <h1>Boards of Canada * Inferno</h1>
+        <p class="hero-subtitle">listening party</p>
         <div class="media" aria-label="Room test video">
           <video controls playsinline preload="metadata" poster="assets/room-screen.jpeg">
             <source src="assets/room-test.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
-          <div class="caption">Room test footage with sound // projector, PA test, red basement glow</div>
+          <div class="caption">Room test footage with sound / projector</div>
         </div>
       </div>
     </section>
@@ -352,7 +366,7 @@
           </div>
           <div class="card">
             <p class="label">Price</p>
-            <p class="value">$30<br><span style="font-size:14px;color:var(--muted)">includes one theme cocktail</span></p>
+            <p class="value">$30<br><span class="value-note">includes a (p)cocktail </span></p>
           </div>
           <div class="card">
             <p class="label">Capacity</p>
@@ -362,31 +376,25 @@
       </div>
     </section>
 
-    <section>
-      <div class="wrap">
-        <p class="bigline">A focused release-night session for people who actually want to hear the record properly.</p>
-      </div>
-    </section>
-
     <section id="format">
       <div class="wrap columns">
         <div class="textblock">
           <h2>Format</h2>
-          <p>This is not a loud bar night with an album somewhere in the background. It is a small room, good sound, a full bar, and one record played with attention.</p>
-          <p>Arrive early, settle in, get a drink, and talk before playback. At 8:00 the room goes quiet for the full album. Afterward, the bar stays open for conversation, related music, and a clean post-listen hang.</p>
+          <p>Not a loud bar night with an album somewhere in the background. It is a small room, good sound, a full bar + inferno.</p>
+          <p>Doors at 7. Settle in, get a drink, at 8 o’clock the album plays. Afterward, the bar stays open for conversation, related music, draaanks, who knows.</p>
         </div>
         <div class="steps">
           <div class="step">
-            <div class="time">7:00</div>
-            <div><strong>Doors / drinks / arrival</strong><span>Ambient music, bar open, find a seat, settle in.</span></div>
+            <div class="time">7 PM</div>
+            <div><strong>Doors / drinks / arrival</strong><span>Music, bar open, hang out.</span></div>
           </div>
           <div class="step">
-            <div class="time">8:00</div>
-            <div><strong>Full album playback</strong><span>No interruptions. Low/no talking. Let the damn thing work.</span></div>
+            <div class="time">8 PM</div>
+            <div><strong>Full album playback</strong></div>
           </div>
           <div class="step">
             <div class="time">After</div>
-            <div><strong>Decompression</strong><span>Drinks, conversation, related music, no rush.</span></div>
+            <div><strong>Decompression</strong><span>Drinks, conversation, awe / stoke.</span></div>
           </div>
         </div>
       </div>
@@ -398,13 +406,13 @@
         <div class="room-carousel" aria-label="Room photos carousel">
           <div class="carousel-frame">
             <figure class="room-slide active">
-              <img src="assets/room-wide.jpeg" alt="Wide view of the red-lit basement listening room with projector and tables" />
+              <img src="assets/room-wide.jpeg" alt="Wide view of the red-lit basement listening room with projector and tables" loading="lazy" decoding="async" />
             </figure>
             <figure class="room-slide">
-              <img src="assets/room-bar.jpeg" alt="Private basement bar lit red" />
+              <img src="assets/room-bar.jpeg" alt="Private basement bar lit red" loading="lazy" decoding="async" />
             </figure>
             <figure class="room-slide">
-              <img src="assets/room-screen.jpeg" alt="Projector screen and seating in the listening room" />
+              <img src="assets/room-screen.jpeg" alt="Projector screen and seating in the listening room" loading="lazy" decoding="async" />
             </figure>
           </div>
           <div class="carousel-controls">
@@ -417,22 +425,9 @@
     </section>
 
     <section>
-      <div class="wrap columns">
-        <div>
-          <h2>House Rules</h2>
-          <ul class="rules">
-            <li>Show up on time. Album starts at 8:00.</li>
-            <li>No talking during the full listen.</li>
-            <li>Keep phones dim and quiet.</li>
-            <li>Respect the room, the bartender, and the other listeners.</li>
-            <li>Small group. Good sound. No bullshit.</li>
-          </ul>
-        </div>
-        <div class="textblock">
-          <h2>Location</h2>
-          <p>Columbus Cafe private bar in North Beach, San Francisco.</p>
-          <p>Exact location / entry instructions sent after confirmation. Keeping this small and intentional.</p>
-        </div>
+      <div class="wrap textblock">
+        <h2>Location</h2>
+        <p>Columbus Cafe downstairs<br>562 Green Street<br>North Beach, San Francisco</p>
       </div>
     </section>
 
@@ -440,9 +435,9 @@
       <div class="wrap">
         <div class="reserve">
           <div>
-            <h2 style="margin-bottom:8px">Reserve</h2>
-            <strong>Want in? Email to request a spot.</strong>
-            <p>Capacity is about 30 people. Payment / confirmation details will be handled directly so this stays human and clean.</p>
+            <h2 class="reserve-title">Reserve</h2>
+            <strong>email to request a spot.</strong>
+            <p>Capacity is about 30 people. Payment / confirmation details will be handled directly: zelle / cash @ bar</p>
           </div>
           <a class="button" href="mailto:beepboop@gmail.com?subject=Boards%20of%20Canada%20Listening%20Party%20RSVP&body=Hey%2C%20I%27d%20like%20to%20request%20a%20spot%20for%20the%20listening%20party.%0A%0AName%3A%0ANumber%20of%20spots%3A">Email RSVP</a>
         </div>
@@ -451,26 +446,34 @@
   </main>
 
   <footer>
-    <div class="wrap">Boards of Canada Listening Party // North Beach // built rough on purpose</div>
+    <div class="wrap">this could be amazing! hell yeah, after 13 years...i'd like to experience it with likeminded ppl. da dada :)</div>
   </footer>
 
   <script>
     const roomSlides = Array.from(document.querySelectorAll('.room-slide'));
     const roomPhotoNumber = document.getElementById('roomPhotoNumber');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let roomSlideIndex = 0;
     let roomSlideTimer;
 
     function showRoomSlide(index) {
+      if (!roomSlides.length) return;
+
       roomSlideIndex = (index + roomSlides.length) % roomSlides.length;
       roomSlides.forEach((slide, i) => {
         slide.classList.toggle('active', i === roomSlideIndex);
       });
-      roomPhotoNumber.textContent = String(roomSlideIndex + 1);
+
+      if (roomPhotoNumber) {
+        roomPhotoNumber.textContent = String(roomSlideIndex + 1);
+      }
     }
 
     function startRoomSlides() {
       clearInterval(roomSlideTimer);
-      roomSlideTimer = setInterval(() => showRoomSlide(roomSlideIndex + 1), 4500);
+      if (!reduceMotion && roomSlides.length > 1) {
+        roomSlideTimer = setInterval(() => showRoomSlide(roomSlideIndex + 1), 4500);
+      }
     }
 
     document.querySelectorAll('.carousel-button').forEach((button) => {
